@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ექსკურსიის მისია — მე და საზოგადოება</title>
+<style>
+:root{--ink:#24332d;--muted:#66756d;--green:#2f7057;--green2:#e8f2ec;--cream:#f7f7f1;--line:#dce5dd;--gold:#e8b85c;--red:#a84949}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Georgian",sans-serif;line-height:1.55}
+header{background:#244f3e;color:white;padding:26px 18px 22px}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.tag{font-size:13px;letter-spacing:.04em;color:#d9e9df}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:13px 0 8px}
+header p{margin:0;color:#e2eee6;max-width:700px}
+.progress-area{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.track{height:9px;background:#547565;border-radius:20px;overflow:hidden;flex:1;min-width:150px}
+#progress{height:100%;width:0;background:var(--gold);transition:width .25s}
+main{padding:28px 0 60px}
+section{margin:0 0 30px}
+.section-title{font-size:23px;margin:0 0 7px}
+.lead{color:var(--muted);margin:0 0 17px}
+.info-grid,.task-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 12px #24332d0a}
+.info-card{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;transition:.18s}
+.info-card:hover,.info-card:focus{border-color:var(--green);transform:translateY(-2px)}
+.info-card strong{display:block;font-size:17px;margin:8px 0 3px}
+.info-card .num{color:var(--green);font-weight:bold;font-size:13px}
+.info-content{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:#46574e}
+.info-card.open .info-content{display:block}
+.info-content ul{padding-left:20px;margin:5px 0}
+.task{scroll-margin-top:15px}
+.task h3{margin:0 0 7px;font-size:19px}
+.task p{margin:6px 0 13px;color:var(--muted)}
+.eyebrow{font-size:12px;color:var(--green);font-weight:bold;letter-spacing:.04em}
+.options{display:grid;gap:9px;margin:13px 0}
+.option{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.option:hover{border-color:#8caf9b}
+.option input{margin-top:5px;accent-color:var(--green);transform:scale(1.1)}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:10px 15px;background:var(--green);color:white;font-weight:bold}
+button:hover{background:#245b43}
+button.secondary{background:#edf3ee;color:var(--green);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.feedback{margin-top:12px;padding:11px 13px;border-radius:9px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#e9f4ec;color:#245b43}
+.feedback.bad{background:#fff1e7;color:#8a4c27}
+.task-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.question{padding:14px;background:#f8faf7;border-radius:11px;margin:12px 0}
+.question strong{display:block;margin-bottom:8px}
+textarea,input[type=text]{width:100%;font:inherit;border:1px solid #cfdad1;border-radius:9px;padding:11px;background:white;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.field{margin:12px 0}
+.field label{display:block;font-weight:bold;margin-bottom:6px}
+.scorebox{background:#244f3e;color:white;border-radius:15px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.scorebox p{margin:3px 0;color:#dce9e0}
+#score{font-size:32px;font-weight:bold;color:#f3ca79}
+.note{font-size:13px;color:var(--muted)}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+hr{border:0;border-top:1px solid var(--line);margin:25px 0}
+@media(max-width:560px){.wrap{padding:0 13px}.card{padding:15px}.section-title{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="topline"><span class="tag">მე და საზოგადოება • ინტერაქტიული სასწავლო რესურსი</span><span class="tag">სასწავლო მისია № 01</span></div>
+  <h1>ექსკურსიის მისია</h1>
+  <p>მოვემზადოთ საინტერესო, ორგანიზებული და უსაფრთხო ექსკურსიისთვის. გაეცანი ინფორმაციას, შეასრულე დავალებები და შეადგინე საკუთარი გეგმა.</p>
+  <div class="progress-area">
+   <strong id="progressText">შესრულებულია 0 / 9 დავალება</strong>
+   <div class="track"><div id="progress"></div></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+<section>
+ <h2 class="section-title">გავიცნოთ და მოვემზადოთ</h2>
+ <p class="lead">დააჭირე თითოეულ ბარათს, გაეცანი ინფორმაციას და შემდეგ გადადი დავალებებზე.</p>
+ <div class="info-grid">
+  <button class="card info-card" type="button" aria-expanded="false">
+   <span class="num">1. დაგეგმვა</span><strong>როგორ ვგეგმავთ ექსკურსიას?</strong>
+   <span>ადგილი, მიზანი, მარშრუტი და საერთო წესები.</span>
+   <div class="info-content"><ul>
+    <li><b>წინასწარი მზადება:</b> ვარჩევთ ადგილსა და მიზანს, ვადგენთ მარშრუტსა და დროს, ვარკვევთ ამინდსა და სირთულეს.</li>
+    <li><b>ერთი ყველასათვის, ყველა ერთისათვის:</b> ვიცავთ შეთანხმებულ წესებს, ჯგუფს არ ვშორდებით და ერთმანეთს ვუფრთხილდებით.</li>
+    <li><b>საზოგადოებრივი სივრცე და ბუნება:</b> პატივს ვცემთ სხვებს, არ ვხმაურობთ იქ, სადაც ეს აწუხებთ, და ნაგავს არ ვტოვებთ.</li>
+   </ul></div>
+  </button>
+  <button class="card info-card" type="button" aria-expanded="false">
+   <span class="num">2. ნივთები</span><strong>რა წავიღოთ თან?</strong>
+   <span>ძირითადი და სათადარიგო ნივთები.</span>
+   <div class="info-content"><ul>
+    <li><b>ძირითადი ნივთები:</b> მოხერხებული ტანსაცმელი და ფეხსაცმელი, წყალი, ხემსი და ზურგჩანთა.</li>
+    <li><b>სათადარიგო ნივთები:</b> პირველადი დახმარების ნაკრები, ფანარი, კომპასი, თერმოსი და კარავი — საჭიროების და ექსკურსიის პირობების მიხედვით.</li>
+    <li><b>მნიშვნელოვანია:</b> ასანთთან ან ცეცხლთან დაკავშირებულ ნებისმიერ საკითხს მხოლოდ პასუხისმგებელი უფროსი მართავს. მოსწავლე თავად არ იყენებს ასანთს.</li>
+   </ul></div>
+  </button>
+  <button class="card info-card" type="button" aria-expanded="false">
+   <span class="num">3. უსაფრთხოება და ორიენტირება</span><strong>როგორ ვიმოძრაოთ უსაფრთხოდ?</strong>
+   <span>ჯგუფი, კომპასი და გარემოზე დაკვირვება.</span>
+   <div class="info-content"><ul>
+    <li>ვინარჩუნებთ შეთანხმებულ ტემპს. თუ ვინმე ჩამორჩა ან შეუძლოდ გახდა, მაშინვე ვატყობინებთ მასწავლებელს/ხელმძღვანელს.</li>
+    <li>ჰორიზონტის მხარეებია: ჩრდილოეთი (N), სამხრეთი (S), აღმოსავლეთი (E), დასავლეთი (W). თუ ჩრდილოეთისკენ იყურები, მარჯვნივ აღმოსავლეთია, მარცხნივ — დასავლეთი, ზურგს უკან — სამხრეთი.</li>
+    <li>ხის ტოტები, ხავსი და ჭიანჭველის ბუდე ზოგჯერ ბუნებრივ მინიშნებად განიხილება, თუმცა ეს ნიშნები ყოველთვის სანდო არ არის. ორიენტირებისთვის გამოიყენე კომპასი/რუკა და მიჰყევი ხელმძღვანელის მითითებებს.</li>
+   </ul></div>
+  </button>
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title">შევასრულოთ მისიები</h2>
+ <p class="lead">თითოეული დავალების შემოწმების შემდეგ მიიღებ უკუკავშირს. ყველა დავალების დასრულებისას პროგრესის ზოლი შეივსება.</p>
+
+ <article class="card task" id="task1">
+  <span class="eyebrow">დავალება 1 • ნივთების შერჩევა</span>
+  <h3>🎒 ჩაალაგე ზურგჩანთა</h3>
+  <p>აირჩიე ის ნივთები, რომლებიც ტყეში ექსკურსიისა და გაუთვალისწინებელი შემთხვევისთვის გამოგვადგება.</p>
+  <div class="options" id="bagOptions">
+   <label class="option"><input type="checkbox" value="compass"> კომპასი</label>
+   <label class="option"><input type="checkbox" value="firstaid"> პირველადი დახმარების ნაკრები</label>
+   <label class="option"><input type="checkbox" value="flashlight"> ფანარი</label>
+   <label class="option"><input type="checkbox" value="water"> წყლის ბოთლი</label>
+   <label class="option"><input type="checkbox" value="snack"> მსუბუქი ხემსი</label>
+   <label class="option"><input type="checkbox" value="matches"> ასანთი — მხოლოდ უფროსის პასუხისმგებლობით; მოსწავლე თავად არ იყენებს</label>
+   <label class="option"><input type="checkbox" value="games"> სამაგიდო თამაშების დიდი ყუთი / ფლოსტები</label>
+  </div>
+  <div class="task-actions"><button onclick="checkBag()">პასუხის შემოწმება</button><button class="secondary" onclick="resetTask(1)">თავიდან ცდა</button></div>
+  <div class="feedback" id="fb1" aria-live="polite"></div>
+ </article>
+
+ <hr>
+ <article class="card task" id="task2">
+  <span class="eyebrow">დავალება 2 • გუნდურობა</span>
+  <h3>🤝 გუნდურობა და ქცევის წესები</h3>
+  <p>მონიშნე მხოლოდ ის ქცევები, რომლებიც შეესაბამება უსაფრთხო და პასუხისმგებლიან ექსკურსიას.</p>
+  <div class="options" id="rulesOptions">
+   <label class="option"><input type="checkbox" value="route"> მივყვებით შეთანხმებულ მარშრუტს და არ ჩამოვრჩებით ჯგუფს.</label>
+   <label class="option"><input type="checkbox" value="trash"> ნაგავს ვაგდებთ ურნაში ან ვინახავთ ჩანთაში ურნამდე.</label>
+   <label class="option"><input type="checkbox" value="respect"> ერთმანეთს პატივისცემით და ყურადღებით ვექცევით.</label>
+   <label class="option"><input type="checkbox" value="alone"> ტყეში მარტო გავდივართ ახალი ბილიკის საძებნელად.</label>
+   <label class="option"><input type="checkbox" value="litter"> ნაგავს ბალახზე ვტოვებთ და ვამბობთ, რომ სხვა აალაგებს.</label>
+  </div>
+  <div class="task-actions"><button onclick="checkRules()">პასუხის შემოწმება</button><button class="secondary" onclick="resetTask(2)">თავიდან ცდა</button></div>
+  <div class="feedback" id="fb2" aria-live="polite"></div>
+ </article>
+
+ <hr>
+ <article class="card task" id="task3">
+  <span class="eyebrow">დავალება 3 • ორიენტირება</span>
+  <h3>🧭 კომპასი და ჰორიზონტის მხარეები</h3>
+  <div class="question"><strong>3.1 რისთვის გამოიყენება კომპასი?</strong>
+   <div class="options">
+    <label class="option"><input type="radio" name="q31" value="a"> ა) მანძილის გასაზომად</label>
+    <label class="option"><input type="radio" name="q31" value="b"> ბ) მიმართულებისა და ჰორიზონტის მხარეების დასადგენად</label>
+    <label class="option"><input type="radio" name="q31" value="c"> გ) დროის გასაგებად</label>
+   </div>
+  </div>
+  <div class="question"><strong>3.2 თუ სახით ჩრდილოეთისკენ (N) დგახარ, რომელი მხარეა შენს მარჯვნივ?</strong>
+   <div class="options">
+    <label class="option"><input type="radio" name="q32" value="a"> ა) დასავლეთი (W)</label>
+    <label class="option"><input type="radio" name="q32" value="b"> ბ) აღმოსავლეთი (E)</label>
+    <label class="option"><input type="radio" name="q32" value="c"> გ) სამხრეთი (S)</label>
+   </div>
+  </div>
+  <div class="question"><strong>3.3 ჩამოთვლილთაგან რომელია ჰორიზონტის ოთხი ძირითადი მხარე?</strong>
+   <div class="options">
+    <label class="option"><input type="radio" name="q33" value="a"> ჩრდილოეთი (N), სამხრეთი (S), აღმოსავლეთი (E), დასავლეთი (W)</label>
+    <label class="option"><input type="radio" name="q33" value="b"> მარჯვენა, მარცხენა, წინ, უკან</label>
+    <label class="option"><input type="radio" name="q33" value="c"> ზემოთ, ქვემოთ, მარჯვნივ, მარცხნივ</label>
+   </div>
+  </div>
+  <div class="task-actions"><button onclick="checkCompass()">პასუხების შემოწმება</button><button class="secondary" onclick="resetTask(3)">თავიდან ცდა</button></div>
+  <div class="feedback" id="fb3" aria-live="polite"></div>
+ </article>
+
+ <hr>
+ <article class="card task" id="task4">
+  <span class="eyebrow">დავალება 4 • სიტუაციური თამაში</span>
+  <h3>🌳 ბუნებრივი ნიშნები ტყეში</h3>
+  <p>წარმოიდგინე, რომ კომპასი არ გაქვს. აირჩიე, რომელ მხარეს უკავშირებს სასწავლო მასალა თითოეულ ბუნებრივ მინიშნებას.</p>
+  <div class="question"><strong>4.1 ხის ტოტები უფრო ხშირად რომელ მხარესაა გაშვერილი?</strong>
+   <div class="options">
+    <label class="option"><input type="radio" name="q41" value="n"> ჩრდილოეთით</label>
+    <label class="option"><input type="radio" name="q41" value="s"> სამხრეთით</label>
+    <label class="option"><input type="radio" name="q41" value="e"> აღმოსავლეთით</label>
+   </div>
+  </div>
+  <div class="question"><strong>4.2 ხავსი ხეზე უფრო ხშირად რომელ მხარეს გვხვდება?</strong>
+   <div class="options">
+    <label class="option"><input type="radio" name="q42" value="n"> ჩრდილოეთ მხარეს</label>
+    <label class="option"><input type="radio" name="q42" value="s"> სამხრეთ მხარეს</label>
+    <label class="option"><input type="radio" name="q42" value="w"> დასავლეთ მხარეს</label>
+   </div>
+  </div>
+  <div class="question"><strong>4.3 სასწავლო მასალის მიხედვით, ჭიანჭველის ბუდე ხშირად რომელ მხარეს კეთდება?</strong>
+   <div class="options">
+    <label class="option"><input type="radio" name="q43" value="n"> ჩრდილოეთ მხარეს</label>
+    <label class="option"><input type="radio" name="q43" value="s"> სამხრეთ მხარეს</label>
+    <label class="option"><input type="radio" name="q43" value="w"> დასავლეთ მხარეს</label>
+   </div>
+  </div>
+  <div class="task-actions"><button onclick="checkNature()">პასუხების შემოწმება</button><button class="secondary" onclick="resetTask(4)">თავიდან ცდა</button></div>
+  <div class="feedback" id="fb4" aria-live="polite"></div>
+  <p class="note">შენიშვნა: ბუნებრივი ნიშნები მხოლოდ სავარაუდო მინიშნებებია და ყოველთვის ზუსტად არ აჩვენებს მიმართულებას. რეალურ ექსკურსიაზე არ დაშორდე ჯგუფს და მიჰყევი მასწავლებლის მითითებებს.</p>
+ </article>
+
+ <hr>
+ <article class="card task" id="task5">
+  <span class="eyebrow">დავალება 5 • გადაწყვეტილების მიღება და დაგეგმვა</span>
+  <h3>🗺️ რას მოიმოქმედებ? — ჩემი ექსკურსიის გეგმა</h3>
+  <div class="question"><strong>ნაწილი A — სიტუაცია</strong>
+   <p>ექსკურსიაზე შენი თანაკლასელი ჯგუფს ჩამორჩა. რას იზამ?</p>
+   <div class="options">
+    <label class="option"><input type="radio" name="q5" value="a"> მარტო წავალ მის მოსაძებნად.</label>
+    <label class="option"><input type="radio" name="q5" value="b"> დაუყოვნებლივ ვეტყვი მასწავლებელს/ხელმძღვანელს და მარტო არ წავალ მოსაძებნად.</label>
+    <label class="option"><input type="radio" name="q5" value="c"> არაფერს ვიტყვი და ჯგუფთან ერთად გავაგრძელებ გზას.</label>
+   </div>
+  </div>
+  <div class="task-actions"><button onclick="checkSituation()">სიტუაციის პასუხის შემოწმება</button></div>
+  <div class="feedback" id="fb5a" aria-live="polite"></div>
+  <div class="question">
+   <strong>ნაწილი B — ჩემი ექსკურსიის მინი-გეგმა</strong>
+   <p>შეავსე სამი ველი. დაფიქრდი, როგორ დაგეგმავდი საინტერესო და უსაფრთხო ექსკურსიას.</p>
+   <div class="field"><label for="place">1. სად წავიდოდით და რატომ?</label><textarea id="place" placeholder="ადგილი და ექსკურსიის მიზანი..."></textarea></div>
+   <div class="field"><label for="things">2. რა 3 ნივთს წავიღებდი და რატომ?</label><textarea id="things" placeholder="ჩამოწერე ნივთები და მიუთითე მათი დანიშნულება..."></textarea></div>
+   <div class="field"><label for="rules">3. რა 2–3 წესს შევთავაზებდი მონაწილეებს?</label><textarea id="rules" placeholder="უსაფრთხოება, გარემოზე ზრუნვა, ერთმანეთის პატივისცემა..."></textarea></div>
+   <div class="task-actions"><button onclick="savePlan()">გეგმის დასრულება</button><button class="secondary" onclick="clearPlan()">გასუფთავება</button></div>
+   <div class="feedback" id="fb5b" aria-live="polite"></div>
+  </div>
+ </article>
+</section>
+
+
+ <hr>
+ <article class="card task" id="task6">
+  <span class="eyebrow">დავალება 6 • ექსკურსიის მიზანი</span>
+  <h3>🎯 რატომ მივდივართ ექსკურსიაზე?</h3>
+  <p>ექსკურსია მხოლოდ გასეირნება არ არის. ის გვაძლევს შესაძლებლობას, ახალი რამ ვისწავლოთ, დავაკვირდეთ გარემოს და მიღებული ცოდნა რეალურ ადგილებს დავუკავშიროთ.</p>
+  <div class="question"><strong>რომელი ჩამონათვალი გამოხატავს ექსკურსიის სასწავლო მიზნებს?</strong>
+   <div class="options">
+    <label class="option"><input type="radio" name="q6" value="a"> მხოლოდ გართობა, ხმაური და ჯგუფისგან დამოუკიდებლად სიარული.</label>
+    <label class="option"><input type="radio" name="q6" value="b"> ახალი ინფორმაციის მიღება, დაკვირვება, გარემოს გაცნობა და ერთად მოქმედების სწავლა.</label>
+    <label class="option"><input type="radio" name="q6" value="c"> რაც შეიძლება სწრაფად გავლა ისე, რომ არაფერს დავაკვირდეთ.</label>
+   </div>
+  </div>
+  <div class="task-actions"><button onclick="checkPurpose()">პასუხის შემოწმება</button><button class="secondary" onclick="resetTask(6)">თავიდან ცდა</button></div>
+  <div class="feedback" id="fb6" aria-live="polite"></div>
+ </article>
+
+ <hr>
+ <article class="card task" id="task7">
+  <span class="eyebrow">დავალება 7 • ქცევის დეტექტივი</span>
+  <h3>🔎 რომელი ქცევაა შესაფერისი?</h3>
+  <p>წარმოიდგინე, რომ კლასთან ერთად ხარ მუზეუმში, პარკსა და საზოგადოებრივ ტრანსპორტში. მონიშნე ყველა სწორი ქცევა.</p>
+  <div class="options" id="behaviorOptions">
+   <label class="option"><input type="checkbox" value="quiet"> მუზეუმში მშვიდად ვსაუბრობ და ექსპონატებს არ ვეხები, თუ ამის ნებართვა არ მაქვს.</label>
+   <label class="option"><input type="checkbox" value="nature"> პარკში მცენარეებს არ ვაზიანებ და ნაგავს ურნაში ვაგდებ.</label>
+   <label class="option"><input type="checkbox" value="transport"> ტრანსპორტში სხვებს ვუთმობ ადგილს საჭიროების შემთხვევაში და ხმაურს ვერიდები.</label>
+   <label class="option"><input type="checkbox" value="touch"> მუზეუმში ყველა ნივთს ხელით ვეხები, რადგან ახლოდან დათვალიერება მინდა.</label>
+   <label class="option"><input type="checkbox" value="flowers"> პარკში ყვავილებს ვკრეფ და ტოტებს ვტეხავ სამახსოვროდ.</label>
+   <label class="option"><input type="checkbox" value="shout"> საზოგადოებრივ ადგილებში ხმამაღლა ვყვირი და სხვებს ხელს ვუშლი.</label>
+  </div>
+  <div class="task-actions"><button onclick="checkBehavior()">პასუხის შემოწმება</button><button class="secondary" onclick="resetTask(7)">თავიდან ცდა</button></div>
+  <div class="feedback" id="fb7" aria-live="polite"></div>
+ </article>
+
+ <hr>
+ <article class="card task" id="task8">
+  <span class="eyebrow">დავალება 8 • დაგეგმვის უნარი</span>
+  <h3>📝 დავალაგოთ ექსკურსიის ნაბიჯები</h3>
+  <p>აირჩიე, რომელი მოქმედება უნდა შესრულდეს პირველ, მეორე და მესამე ეტაპზე.</p>
+  <div class="question">
+   <div class="field"><label for="step1">პირველი — რას ვაკეთებთ თავიდან?</label>
+    <select id="step1"><option value="">აირჩიე პასუხი</option><option value="go">მივდივართ ექსკურსიაზე</option><option value="plan">ვარჩევთ ადგილს, მიზანს და ვადგენთ გეგმას</option><option value="review">ვაჯამებთ შთაბეჭდილებებს</option></select>
+   </div>
+   <div class="field"><label for="step2">მეორე — რა ხდება შემდეგ?</label>
+    <select id="step2"><option value="">აირჩიე პასუხი</option><option value="go">მივდივართ ექსკურსიაზე და ვიცავთ შეთანხმებულ წესებს</option><option value="plan">ვარჩევთ ადგილს, მიზანს და ვადგენთ გეგმას</option><option value="review">ვაჯამებთ შთაბეჭდილებებს</option></select>
+   </div>
+   <div class="field"><label for="step3">მესამე — რას ვაკეთებთ ექსკურსიის შემდეგ?</label>
+    <select id="step3"><option value="">აირჩიე პასუხი</option><option value="go">მივდივართ ექსკურსიაზე</option><option value="plan">ვარჩევთ ადგილს, მიზანს და ვადგენთ გეგმას</option><option value="review">ვუზიარებთ ერთმანეთს შთაბეჭდილებებს და ვაჯამებთ, რა ვისწავლეთ</option></select>
+   </div>
+  </div>
+  <div class="task-actions"><button onclick="checkSteps()">პასუხების შემოწმება</button><button class="secondary" onclick="resetTask(8)">თავიდან ცდა</button></div>
+  <div class="feedback" id="fb8" aria-live="polite"></div>
+ </article>
+
+ <hr>
+ <article class="card task" id="task9">
+  <span class="eyebrow">დავალება 9 • პრობლემის გადაჭრა</span>
+  <h3>💬 როგორ მოვიქცეთ ამ სიტუაციაში?</h3>
+  <p>კლასი ბუნებაში ექსკურსიაზეა. ერთმა მოსწავლემ დაინახა საინტერესო მცენარე და ჯგუფს მოშორდა, რომ ახლოდან დაეთვალიერებინა. რა არის საუკეთესო გადაწყვეტილება?</p>
+  <div class="options">
+   <label class="option"><input type="radio" name="q9" value="a"> ჩუმად გავყვები, რომ მასწავლებელმა ვერ შეგვამჩნიოს.</label>
+   <label class="option"><input type="radio" name="q9" value="b"> შევახსენებ, რომ ჯგუფს არ უნდა მოვშორდეთ, და მასწავლებელს/ხელმძღვანელს შევატყობინებ.</label>
+   <label class="option"><input type="radio" name="q9" value="c"> დავტოვებ ჯგუფს და სხვა ბილიკით წავალ.</label>
+  </div>
+  <div class="task-actions"><button onclick="checkScenario()">პასუხის შემოწმება</button><button class="secondary" onclick="resetTask(9)">თავიდან ცდა</button></div>
+  <div class="feedback" id="fb9" aria-live="polite"></div>
+ </article>
+
+<section>
+ <div class="scorebox">
+  <div><h2 style="margin:0">გაკვეთილის შეჯამება</h2><p>წინასწარ დაგეგმვა, წესების დაცვა, გარემოზე ზრუნვა და ორიენტირება ექსკურსიას უსაფრთხოსა და სასიამოვნოს ხდის!</p></div>
+  <div><div id="score">0 / 5</div><div style="font-size:13px;color:#dce9e0">დასრულებული დავალება</div></div>
+ </div>
+ <p class="note" style="margin-top:12px">შეფასება აჩვენებს შესრულებულ დავალებებს და გეხმარება საკუთარი პროგრესის დანახვაში.</p>
+</section>
+</main>
+<footer>სასწავლო რესურსი • საგანი: მე და საზოგადოება</footer>
+<script>
+const completed = new Set();
+function updateProgress(){
+ const n=completed.size;
+ document.getElementById('progress').style.width=(n/9*100)+'%';
+ document.getElementById('progressText').textContent=`შესრულებულია ${n} / 9 დავალება`;
+ document.getElementById('score').textContent=`${n} / 9`;
+}
+function markDone(n){completed.add(n);updateProgress()}
+function feedback(id,msg,good){
+ const el=document.getElementById(id);el.textContent=msg;el.className='feedback show '+(good?'good':'bad');
+}
+function values(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(x=>x.value)}
+function same(a,b){return a.length===b.length&&b.every(x=>a.includes(x))}
+function checkBag(){
+ const correct=['compass','firstaid','flashlight','water','snack','matches'];
+ const picked=values('bagOptions');
+ if(same(picked,correct)){feedback('fb1','ყოჩაღ! სწორად შეარჩიე საჭირო ნივთები. გახსოვდეს: ასანთს მხოლოდ პასუხისმგებელი უფროსი მართავს; მოსწავლე მას არ იყენებს.',true);markDone(1)}
+ else feedback('fb1','კიდევ ერთხელ დაფიქრდი: ექსკურსიაზე მნიშვნელოვანია მოხერხებულობა, წყალი, საჭირო აღჭურვილობა და უსაფრთხოება. მძიმე ან მოუხერხებელი ნივთები ხელს შეგვიშლის.',false);
+}
+function checkRules(){
+ const correct=['route','trash','respect'];const picked=values('rulesOptions');
+ if(same(picked,correct)){feedback('fb2','შესანიშნავია! პასუხისმგებლიანი ქცევა იცავს შენს თავს, თანაკლასელებსა და ბუნებას.',true);markDone(2)}
+ else feedback('fb2','გადახედე არჩევანს. ჯგუფს არ უნდა ჩამოშორდე და ბუნებაში ნაგავი არ უნდა დატოვო.',false);
+}
+function radio(name){return document.querySelector(`input[name="${name}"]:checked`)?.value}
+function checkCompass(){
+ const ok=radio('q31')==='b'&&radio('q32')==='b'&&radio('q33')==='a';
+ if(ok){feedback('fb3','სწორია! კომპასი ორიენტირებაში გვეხმარება. დაიმახსოვრე ოთხი მხარე: ჩრდილოეთი, სამხრეთი, აღმოსავლეთი და დასავლეთი.',true);markDone(3)}
+ else feedback('fb3','ზოგიერთ პასუხს გადახედე. გაიხსენე: ჩრდილოეთისკენ თუ იყურები, მარჯვნივ აღმოსავლეთია.',false);
+}
+function checkNature(){
+ const ok=radio('q41')==='s'&&radio('q42')==='n'&&radio('q43')==='s';
+ if(ok){feedback('fb4','კარგია! სწორად დააკავშირე ბუნებრივი მინიშნებები. გახსოვდეს, ისინი ყოველთვის სანდო არ არის — უსაფრთხოებისთვის ჯგუფთან დარჩი.',true);markDone(4)}
+ else feedback('fb4','კიდევ სცადე. გაიხსენე სასწავლო მასალაში მოცემული სამი მინიშნება.',false);
+}
+function checkSituation(){
+ if(radio('q5')==='b'){feedback('fb5a','სწორი გადაწყვეტილებაა! დაუყოვნებლივ ატყობინებ მასწავლებელს და მარტო არ შორდები ჯგუფს.',true)}
+ else feedback('fb5a','უსაფრთხო არჩევანია, დაუყოვნებლივ აცნობო მასწავლებელს/ხელმძღვანელს. მარტო ძებნა არ დაიწყო.',false);
+}
+function savePlan(){
+ const fields=['place','things','rules'].map(id=>document.getElementById(id).value.trim());
+ if(radio('q5')==='b'&&fields.every(x=>x.length>0)){
+  feedback('fb5b','შესანიშნავია! სიტუაციაშიც უსაფრთხო გადაწყვეტილება მიიღე და საკუთარი ექსკურსიის გეგმაც შეადგინე.',true);markDone(5);
+ }else{
+  feedback('fb5b','გეგმის დასასრულებლად სწორად უპასუხე სიტუაციის კითხვას და შეავსე სამივე ველი.',false);
+ }
+}
+
+function checkPurpose(){
+ if(radio('q6')==='b'){feedback('fb6','სწორია! ექსკურსიის მიზანია ახალი ცოდნის მიღება, დაკვირვება, გარემოს გაცნობა და გუნდურად მოქმედება.',true);markDone(6)}
+ else feedback('fb6','დაფიქრდი, რა ახალს შეძლებ ექსკურსიაზე გაიგო, დააკვირდე და ისწავლო.',false);
+}
+function checkBehavior(){
+ const correct=['quiet','nature','transport'];const picked=values('behaviorOptions');
+ if(same(picked,correct)){feedback('fb7','ყოჩაღ! სხვადასხვა საზოგადოებრივ სივრცეში ქცევის წესები გვეხმარება, პატივი ვცეთ ადამიანებს, ადგილსა და ბუნებას.',true);markDone(7)}
+ else feedback('fb7','გადაამოწმე ყველა მონიშნული ქცევა. სწორი არჩევანი უნდა გამოხატავდეს პატივისცემას, სისუფთავესა და უსაფრთხოებას.',false);
+}
+function checkSteps(){
+ const ok=document.getElementById('step1').value==='plan'&&document.getElementById('step2').value==='go'&&document.getElementById('step3').value==='review';
+ if(ok){feedback('fb8','სწორია! ჯერ ვგეგმავთ, შემდეგ ვმონაწილეობთ ექსკურსიაში წესების დაცვით, ბოლოს კი ვაჯამებთ გამოცდილებას.',true);markDone(8)}
+ else feedback('fb8','გაიხსენე თანმიმდევრობა: მომზადება და დაგეგმვა → ექსკურსია → შეჯამება.',false);
+}
+function checkScenario(){
+ if(radio('q9')==='b'){feedback('fb9','სწორი გადაწყვეტილებაა! ჯგუფთან ერთად ყოფნა და ხელმძღვანელისთვის შეტყობინება უსაფრთხოების მნიშვნელოვანი წესია.',true);markDone(9)}
+ else feedback('fb9','გახსოვდეს: ჯგუფს არ უნდა ჩამოშორდე. შეახსენე თანაკლასელს შეთანხმებული წესი და აცნობე მასწავლებელს.',false);
+}
+
+function resetTask(n){
+ const section=document.getElementById('task'+n);
+ section.querySelectorAll('input').forEach(x=>{if(x.type==='checkbox'||x.type==='radio')x.checked=false});
+ const fb=section.querySelectorAll('.feedback');fb.forEach(x=>{x.textContent='';x.className='feedback'});
+ completed.delete(n);updateProgress();
+}
+function clearPlan(){['place','things','rules'].forEach(id=>document.getElementById(id).value='');document.getElementById('fb5b').className='feedback';completed.delete(5);updateProgress()}
+document.querySelectorAll('.info-card').forEach(card=>card.addEventListener('click',()=>{
+ const open=card.classList.toggle('open');card.setAttribute('aria-expanded',String(open));
+}));
+updateProgress();
+</script>
+</body>
+</html>
